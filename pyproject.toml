@@ -1,0 +1,50 @@
+[tool.black]
+target-version = ['py312']
+skip-string-normalization = 1
+line-length = 120
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+target-version = 'py312'
+
+[tool.ruff.lint]
+select = ["ALL"]
+extend-select = ["W", "E"]
+preview = true
+ignore = [
+    "ANN401", # any-type
+    "B008", # function-call-in-default-argument
+    "B904", # raise-without-from-inside-except
+    "BLE001", # blind-except
+    "CPY001", # missing-copyright-notice
+    "D100", # undocumented-public-module
+    "D101", # undocumented-public-class
+    "D102", # undocumented-public-method
+    "D103", # undocumented-public-function
+    "D104", # undocumented-public-package
+    "D105", # undocumented-magic-method
+    "D107", # undocumented-public-init
+    "D203", # one-blank-line-before-class
+    "D205", # blank-line-after-summary
+    "D213", # multi-line-summary-second-line
+    "D401", # non-imperative-mood
+    "INP001", # implicit-namespace-package
+    "PLR2004", # magic-value-comparison
+    "PLR0913", # too-many-arguments
+]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.lint.pylint]
+max-args = 7
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+show_error_codes = true
